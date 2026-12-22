@@ -3,8 +3,8 @@ from datetime import datetime, date, time, timezone
 import json
 
 class Task:
-    def __init__(self,id : int):
-        self.__task = {}
+    def __init__(self,id : int, task_data=None):
+        self.__task = task_data.copy() if task_data is not None else {}
         self.__id = id
 
     def start_task(self,title : str,description : str = " ", status : str= "todo"):
@@ -42,6 +42,9 @@ class TaskManager:
         self.__task_manager.append(task)
         self.__next_id += 1
         
+    def load_tasks(self,tasks):
+        self.__task_manager = [Task(task["id"], task) for task in tasks]
+        self.__next_id = max((task["id"] for task in tasks), default=0) + 1
 
     def return_tasks(self):
         list = []
@@ -62,7 +65,7 @@ class filehandler:
         with open(self.__path, "w", encoding="utf-8") as f:
             json.dump(file, f, indent=4, ensure_ascii=False)
 
-    def load_json(self) -> dict:
+    def load_json(self) -> list:
         with open(self.__path, mode="r", encoding="utf-8") as file:
             data = json.load(file)        
         return data
@@ -89,8 +92,13 @@ class application():
         tasks = self.__taskManager.return_tasks()
         self.__fileManager.save_json(tasks)
 
+    def load_file(self):
+        tasks = self.__fileManager.load_json()
+        self.__taskManager.load_tasks(tasks)
+
 
     def excute(self):
+        self.load_file()
         while True:
             self.help()
             choice = input("Action : ")
