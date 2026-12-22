@@ -1,22 +1,26 @@
 [
     {
-        "title": "python",
-        "completed": false,
-        "priority": null
+        "title": "gugugar",
+        "id": 1,
+        "description": " ",
+        "status": "todo",
+        "createdAt": "2026-12-21 21:58:52",
+        "updatedAt": "2026-12-21 21:58:52"
     },
     {
-        "title": "GuGu gargar",
-        "completed": false,
-        "priority": null
+        "title": "gugugar2",
+        "id": 2,
+        "description": " ",
+        "status": "todo",
+        "createdAt": "2026-12-21 21:58:52",
+        "updatedAt": "2026-12-21 21:58:52"
     },
     {
-        "title": "NOOBBBBBB",
-        "completed": false,
-        "priority": null
-    },
-    {
-        "title": "python",
-        "completed": false,
-        "priority": null
+        "title": "P",
+        "id": 3,
+        "description": " ",
+        "status": "todo",
+        "createdAt": "2026-12-21 21:58:52",
+        "updatedAt": "2026-12-21 21:58:52"
     }
 ]

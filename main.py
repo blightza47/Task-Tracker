@@ -1,22 +1,26 @@
 
-"""
-{
-    "title" : "name",
-    "completed" : True,
-    "priority" : 1
-}
-"""
-
+from datetime import datetime, date, time, timezone
 import json
 
 class Task:
-    def __init__(self):
+    def __init__(self,id : int):
         self.__task = {}
+        self.__id = id
 
-    def start_task(self,title : str, completed : bool= False,priortiy :int = None ):
+    def start_task(self,title : str,description : str = " ", status : str= "todo"):
+
+        now = datetime.now()
+        time = now.strftime("%Y-%m-%d %H:%M:%S")
+
+
         self.__task["title"] = title
-        self.__task["completed"] = completed
-        self.__task["priority"] = priortiy
+        self.__task["id"] = self.__id
+        self.__task["description"] = description
+        self.__task["status"] =  status
+        self.__task["createdAt"] = time
+        self.__task["updatedAt"] = time
+
+        
 
     def get_task(self):
         return self.__task
@@ -29,9 +33,15 @@ class Task:
 class TaskManager:
     def __init__(self):
         self.__task_manager = []
+        self.__next_id = 1
 
-    def add_task(self,task : 'Task'):
+
+    def add_task(self, name : str):
+        task = Task( self.__next_id)
+        task.start_task(name)
         self.__task_manager.append(task)
+        self.__next_id += 1
+        
 
     def return_tasks(self):
         list = []
@@ -59,25 +69,17 @@ class filehandler:
 
 
 
-class application():
-    def __init__(self):
-        self.__
+# class application():
+#     def __init__(self):
+#         self.__
 
 #testing
 
-task1 = Task()
-task1.start_task("python")
-task2 = Task()
-task2.start_task("GuGu gargar")
-task3 = Task()
-task3.start_task("NOOBBBBBB")
-
 
 Fee = TaskManager()
-Fee.add_task(task1)
-Fee.add_task(task2)
-Fee.add_task(task3)
-Fee.add_task(task1)
+Fee.add_task("gugugar")
+Fee.add_task("gugugar2")
+Fee.add_task("P")
 
 Fee1 = Fee.return_tasks()
 
