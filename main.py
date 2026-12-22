@@ -36,9 +36,9 @@ class TaskManager:
         self.__next_id = 1
 
 
-    def add_task(self, name : str):
+    def add_task(self, name : str, description = " ", status = "todo"):
         task = Task( self.__next_id)
-        task.start_task(name)
+        task.start_task(name , description, status)
         self.__task_manager.append(task)
         self.__next_id += 1
         
@@ -69,23 +69,56 @@ class filehandler:
 
 
 
-# class application():
-#     def __init__(self):
-#         self.__
+class application():
+    def __init__(self):
+        self.__taskManager = TaskManager()
+        self.__fileManager = filehandler("data.json")
+
+    def help(self):
+        print("0 Exit")
+        print("1 Add Task")
+        print("2 Show Tasks")
+
+
+    def add_task(self):
+        task_name = input("Add your task: ")
+        description = input("Add task description: ")
+        self.__taskManager.add_task(task_name,description)
+
+    def save_file(self):
+        tasks = self.__taskManager.return_tasks()
+        self.__fileManager.save_json(tasks)
+
+
+    def excute(self):
+        while True:
+            self.help()
+            choice = input("Action : ")
+
+            if choice == "0":
+                self.save_file()
+                break
+            elif choice == "1":
+                self.add_task()
+                
+
+
+app = application()
+app.excute()
 
 #testing
 
 
-Fee = TaskManager()
-Fee.add_task("gugugar")
-Fee.add_task("gugugar2")
-Fee.add_task("P")
+# Fee = TaskManager()
+# Fee.add_task("gugugar")
+# Fee.add_task("gugugar2")
+# Fee.add_task("P")
 
-Fee1 = Fee.return_tasks()
+# Fee1 = Fee.return_tasks()
 
-file = filehandler("data.json")
-file.save_json(Fee1)
-print(file.load_json())
+# file = filehandler("data.json")
+# file.save_json(Fee1)
+# print(file.load_json())
 
 
 
