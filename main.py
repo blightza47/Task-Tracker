@@ -78,9 +78,13 @@ class application():
         self.__fileManager = filehandler("data.json")
 
     def help(self):
-        print("0 Exit")
-        print("1 Add Task")
-        print("2 Show Tasks")
+        print("\n┌───────────────┐")
+        print("│ Task Manager  │")
+        print("├───────────────┤")
+        print("│ 1. Add task   │")
+        print("│ 2. Show tasks │")
+        print("│ 0. Exit       │")
+        print("└───────────────┘")
 
 
     def add_task(self):
@@ -97,18 +101,44 @@ class application():
         self.__taskManager.load_tasks(tasks)
 
 
+    def show_tasks(self):
+        tasks = self.__taskManager.return_tasks()
+        if not tasks:
+            print("\n┌──────────────┐")
+            print("│ No tasks yet │")
+            print("└──────────────┘\n")
+            return
+
+        print("\n┌──────────────┐")
+        print("│    Tasks     │")
+        print("└──────────────┘")
+        for task in tasks:
+            print(f"┌─ Task {task['id']} ──────────")
+            print(f"│ {task['title']}")
+            print(f"│ Status: {task.get('status', 'todo')}")
+            description = task.get("description", "").strip()
+            if description:
+                print(f"│ {description}")
+            print("└────────────────────")
+        print()
+
+
     def excute(self):
         self.load_file()
         while True:
             self.help()
-            choice = input("Action : ")
+            choice = input("Choose an option: ").strip()
 
             if choice == "0":
                 self.save_file()
+                print("Goodbye!")
                 break
             elif choice == "1":
                 self.add_task()
-                
+            elif choice == "2":
+                self.show_tasks()
+            else:
+                print("Invalid option. Please choose 0, 1, or 2.")
 
 
 app = application()
